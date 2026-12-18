@@ -98,3 +98,17 @@ button.card:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 16px 36
 @supports not (backdrop-filter:blur(1px)){:root{--glass:var(--card);--glass2:var(--card)}}
 @media(prefers-reduced-transparency:reduce){:root{--glass:var(--card);--glass2:var(--card)}.card,.modal-content,.pill,.chip,.dropdown-menu,.top,.toast{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ind{transition:none}}
+
+/* ---- sidebar layout (restored) ---- */
+.app{display:flex;min-height:100vh}.main{flex:1;min-width:0}
+.side{--side:#0F4C4A;width:248px;flex-shrink:0;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:1.1rem .75rem;background:linear-gradient(180deg,color-mix(in srgb,var(--side) 96%,transparent),color-mix(in srgb,var(--side) 82%,#000));color:#cfe3e0;transition:width .3s cubic-bezier(.3,.8,.2,1);z-index:30;box-shadow:8px 0 40px -20px rgba(15,76,74,.5)}
+[data-bs-theme=dark] .side{--side:#0a1110;border-right:1px solid var(--gb)}
+.sbrand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:#fff;padding:.25rem .5rem 1.25rem;white-space:nowrap}
+.sbrand .mark{background:var(--a);color:#1a1306;flex-shrink:0}.sbrand small{color:#9dbab6;font-size:.72rem}
+.side nav{position:relative;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.side nav a{position:relative;z-index:1;display:flex;align-items:center;gap:.8rem;padding:.55rem .75rem;border-radius:10px;color:#b9d2cf;text-decoration:none;font-weight:600;font-size:.9rem;margin-bottom:2px;white-space:nowrap;transition:color .2s}
+.side nav a:hover,.side nav a.on{color:#fff}.side nav i{font-size:1.1rem}
+.side .ind{top:0;bottom:auto;width:100%;background:rgba(255,255,255,.13);box-shadow:inset 3px 0 0 var(--a);transition:transform .4s cubic-bezier(.3,.8,.2,1),height .3s,opacity .2s}
+.mini .side{width:76px}.mini .lbl{display:none}.mini .side nav a{justify-content:center;padding:.55rem}.mini .sbrand{justify-content:center;padding-left:0;padding-right:0}
+.top{flex-wrap:nowrap}
+@media(max-width:991px){.side{position:fixed;inset:0 auto 0 0;transform:translateX(-100%);transition:transform .3s cubic-bezier(.3,.8,.2,1);width:248px!important}.open .side{transform:none}.mini .lbl{display:inline}.top{flex-wrap:nowrap;padding:.75rem 1rem}}

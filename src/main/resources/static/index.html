@@ -33,18 +33,23 @@
 </div>
 
 <div class="app d-none" id="app">
-  <header class="top">
-    <a class="tbrand" href="#dashboard"><span class="mark"><i class="bi bi-boxes"></i></span><span class="d-none d-xxl-block lh-sm"><b id="bn">SBO</b><small class="d-block text-secondary">Business operations</small></span></a>
-    <nav class="pill" id="nav"></nav>
-    <div class="ms-auto d-flex align-items-center gap-2">
-      <button class="chip wide d-none d-lg-inline-flex" id="sb"><i class="bi bi-search"></i><span class="d-none d-xxl-inline">Search</span> <kbd class="d-none d-xxl-inline">Ctrl K</kbd></button>
-      <div class="dropdown"><button class="chip position-relative" data-bs-toggle="dropdown" aria-label="Notifications"><i class="bi bi-bell"></i><span id="bell" class="bell d-none"></span></button><div class="dropdown-menu dropdown-menu-end p-2" id="nl" style="width:300px"></div></div>
-      <button class="chip" id="th" title="Dark mode" aria-label="Switch theme"><i class="bi bi-moon-stars"></i></button>
-      <div class="dropdown"><button class="chip wide dark" data-bs-toggle="dropdown"><i class="bi bi-plus-lg"></i><span class="d-none d-md-inline">New</span></button><div class="dropdown-menu dropdown-menu-end"><a class="dropdown-item" href="#pos">New sale</a><a class="dropdown-item" href="#purchases">New purchase order</a><a class="dropdown-item" href="#products">Add product</a></div></div>
-      <button class="chip" id="out" title="Sign out" aria-label="Sign out"><i class="bi bi-box-arrow-right"></i></button>
-    </div>
-  </header>
-  <main class="page" id="view"></main>
+  <aside class="side">
+    <a class="sbrand" href="#dashboard"><span class="mark"><i class="bi bi-boxes"></i></span><span class="lbl lh-sm"><b id="bn">SBO</b><small class="d-block">Business operations</small></span></a>
+    <nav id="nav"></nav>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <button class="chip" id="tg" aria-label="Toggle sidebar"><i class="bi bi-list"></i></button>
+      <button class="chip wide d-none d-md-inline-flex" id="sb"><i class="bi bi-search"></i>Search <kbd>Ctrl K</kbd></button>
+      <div class="ms-auto d-flex align-items-center gap-2">
+        <div class="dropdown"><button class="chip position-relative" data-bs-toggle="dropdown" aria-label="Notifications"><i class="bi bi-bell"></i><span id="bell" class="bell d-none"></span></button><div class="dropdown-menu dropdown-menu-end p-2" id="nl" style="width:300px"></div></div>
+        <button class="chip" id="th" title="Dark mode" aria-label="Switch theme"><i class="bi bi-moon-stars"></i></button>
+        <div class="dropdown"><button class="chip wide dark" data-bs-toggle="dropdown"><i class="bi bi-plus-lg"></i><span class="d-none d-md-inline">New</span></button><div class="dropdown-menu dropdown-menu-end"><a class="dropdown-item" href="#pos">New sale</a><a class="dropdown-item" href="#purchases">New purchase order</a><a class="dropdown-item" href="#products">Add product</a></div></div>
+        <button class="chip" id="out" title="Sign out" aria-label="Sign out"><i class="bi bi-box-arrow-right"></i></button>
+      </div>
+    </header>
+    <main class="page" id="view"></main>
+  </div>
 </div>
 
 <div class="modal fade" id="m" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
