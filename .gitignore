@@ -1,0 +1,6 @@
+target/
+*.db
+.idea/
+sbo.db-wal
+sbo.db-shm
+sbo.db-journal
