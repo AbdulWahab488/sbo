@@ -262,14 +262,19 @@ async function gsearch() {
 /* ---------- shell: router, theme, auth ---------- */
 const V = { dashboard, products: () => crud('products'), categories: () => crud('categories'), suppliers: () => crud('suppliers'), stock, sales: () => txn('sales'), purchases: () => txn('purchases'), alerts, reports: () => reports(), settings, pos, customers, returns, stocktake };
 function moveInd() {
-  const ind = $('#ind'), el = $('#nav a.on'); if (!ind) return;
-  if (!el) { ind.style.opacity = 0; return }
-  ind.style.opacity = 1; ind.style.height = el.offsetHeight + 'px'; ind.style.transform = `translateY(${el.offsetTop}px)`;
+  const nav = $('#nav'), ind = $('#ind'); if (!nav || !ind) return;
+  const el = $$('#nav>a.on').find(a => a.offsetWidth) || ($('#more')?.classList.contains('on') ? $('#more') : null);
+  if (!el || !el.offsetWidth) { ind.style.opacity = 0; return }
+  const n = nav.getBoundingClientRect(), r = el.getBoundingClientRect(), row = getComputedStyle(nav).flexDirection === 'row';
+  ind.style.opacity = 1;
+  if (row) { ind.style.height = ''; ind.style.width = r.width + 'px'; ind.style.transform = `translateX(${r.left - n.left + nav.scrollLeft - nav.clientLeft}px)` }
+  else { ind.style.width = ''; ind.style.height = r.height + 'px'; ind.style.transform = `translateY(${r.top - n.top + nav.scrollTop - nav.clientTop}px)` }
 }
 async function route() {
   charts.forEach(c => c.destroy()); charts = [];
   const k = V[location.hash.slice(1)] ? location.hash.slice(1) : 'dashboard';
   $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.k == k));
+  $('#more').classList.toggle('on', !MAIN.includes(k));
   $('#view').innerHTML = SKEL;
   await V[k]();
   const low = (await API.list('products')).filter(p => p.stock <= p.min), n = low.length;
@@ -281,7 +286,8 @@ async function boot() {
   if (!sessionStorage.getItem('sbo_auth')) return;
   ST = await API.settings(); $('#bn').textContent = ST.name;
   $('#login').classList.add('d-none'); $('#app').classList.remove('d-none');
-  $('#nav').innerHTML = '<span class="ind" id="ind"></span>' + NAV.map(([k, l, i]) => `<a href="#${k}" data-k="${k}" title="${l}"><i class="bi bi-${i}"></i><span class="lbl">${l}</span></a>`).join('');
+  const link = ([k, l, i], c = '') => `<a href="#${k}" data-k="${k}" class="${c}"><i class="bi bi-${i}"></i><span>${l}</span></a>`, rest = NAV.filter(n => !MAIN.includes(n[0]));
+  $('#nav').innerHTML = '<span class="ind" id="ind"></span>' + NAV.filter(n => MAIN.includes(n[0])).map(n => link(n)).join('') + rest.map(n => link(n, 'sec')).join('') + `<div class="dropdown dropend morewrap"><a href="#" id="more" data-bs-toggle="dropdown" role="button"><i class="bi bi-three-dots"></i><span>More</span></a><div class="dropdown-menu">${rest.map(([k, l, i]) => `<a class="dropdown-item" href="#${k}" data-k="${k}"><i class="bi bi-${i} me-2"></i>${l}</a>`).join('')}</div></div>`;
   route();
 }
 const icon = () => $('#th i').className = 'bi bi-' + (document.documentElement.dataset.bsTheme == 'dark' ? 'sun' : 'moon-stars');
@@ -298,7 +304,6 @@ $('#th').onclick = e => {
   document.startViewTransition(go).ready.then(() => document.documentElement.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] }, { duration: 650, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }));
 };
 addEventListener('hashchange', () => sessionStorage.getItem('sbo_auth') && route());
-$('#tg').onclick = () => $('#app').classList.toggle(innerWidth >= 992 ? 'mini' : 'open');
 $('#sb').onclick = gsearch;
 addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key == 'k') { e.preventDefault(); sessionStorage.getItem('sbo_auth') && gsearch() } });
 $('#sp').onchange = e => $('#p').type = e.target.checked ? 'text' : 'password';
